@@ -6,7 +6,6 @@ inherit_from:
   - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-rspec_rails.yml
   - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-rspec.yml
   - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop.yml
-  - .rubocop_todo.yml
 
 AllCops:
   Exclude:
