@@ -2,6 +2,8 @@
 
 module Voting
   class Voting < ActiveRecord::Base
+    include Scopeable
+
     self.table_name = 'voting_votings'
 
     belongs_to :resource, polymorphic: true
@@ -15,6 +17,10 @@ module Voting
       case_sensitive: false,
       scope: %i[resource_type scopeable_id scopeable_type],
     }
+
+    def score
+      positive - negative
+    end
 
     class << self
       def values_data(resource, scopeable)

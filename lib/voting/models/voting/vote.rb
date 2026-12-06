@@ -2,6 +2,8 @@
 
 module Voting
   class Vote < ActiveRecord::Base
+    include Scopeable
+
     self.table_name = 'voting_votes'
 
     after_save :update_voting
@@ -18,10 +20,18 @@ module Voting
       scope: %i[author_type resource_id resource_type scopeable_id scopeable_type],
     }
 
+    def authored_by?(author)
+      author_id == author.id && author_type == author.class.base_class.name
+    end
+
     def status
       return 'positive' if positive == 1
 
       negative == 1 ? 'negative' : 'none'
+    end
+
+    def with_value?(value)
+      value.nil? || self[value] == 1
     end
 
     def self.create(author:, resource:, value:, scopeable: nil)
