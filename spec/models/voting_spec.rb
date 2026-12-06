@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe Voting::Voting do
-  let!(:object) { build :voting_voting }
+  let!(:object) { build(:voting_voting) }
 
   it { expect(object).to be_valid }
 

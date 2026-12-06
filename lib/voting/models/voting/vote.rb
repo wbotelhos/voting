@@ -6,8 +6,8 @@ module Voting
 
     after_save :update_voting
 
-    belongs_to :author,    polymorphic: true
-    belongs_to :resource,  polymorphic: true
+    belongs_to :author, polymorphic: true
+    belongs_to :resource, polymorphic: true
     belongs_to :scopeable, polymorphic: true
 
     validates :author, :negative, :positive, :resource, presence: true
@@ -15,7 +15,7 @@ module Voting
 
     validates :author_id, uniqueness: {
       case_sensitive: false,
-      scope: %i[author_type resource_id resource_type scopeable_id scopeable_type]
+      scope: %i[author_type resource_id resource_type scopeable_id scopeable_type],
     }
 
     def status
@@ -24,14 +24,14 @@ module Voting
       negative == 1 ? 'negative' : 'none'
     end
 
-    def self.create(author:, resource:, scopeable: nil, value:)
-      value     = value.to_i
-      record    = find_or_initialize_by(author: author, resource: resource, scopeable: scopeable)
+    def self.create(author:, resource:, value:, scopeable: nil)
+      value = value.to_i
+      record = find_or_initialize_by(author:, resource:, scopeable:)
       attribute = value.positive? ? :positive : :negative
-      canceled  = record.persisted? && value.abs == record[attribute]
+      canceled = record.persisted? && value.abs == record[attribute]
 
-      record.negative   = 0
-      record.positive   = 0
+      record.negative = 0
+      record.positive = 0
       record[attribute] = value.abs unless canceled
 
       record.save!
@@ -40,7 +40,7 @@ module Voting
     end
 
     def self.vote_for(author:, resource:, scopeable: nil)
-      find_by author: author, resource: resource, scopeable: scopeable
+      find_by author:, resource:, scopeable:
     end
 
     private

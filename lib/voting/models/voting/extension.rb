@@ -6,23 +6,23 @@ module Voting
 
     included do
       def down(resource, author: self, scope: nil)
-        vote resource, -1, author: author, scope: scope
+        vote resource, -1, author:, scope:
       end
 
       def up(resource, author: self, scope: nil)
-        vote resource, 1, author: author, scope: scope
+        vote resource, 1, author:, scope:
       end
 
       def vote(resource, value, author: self, scope: nil)
-        Vote.create author: author, resource: resource, scopeable: scope, value: value
+        Vote.create author:, resource:, scopeable: scope, value:
       end
 
       def vote_for(resource, scope: nil)
-        Vote.vote_for author: self, resource: resource, scopeable: scope
+        Vote.vote_for author: self, resource:, scopeable: scope
       end
 
       def voted?(resource, value = nil, scope: nil)
-        query = { author: self, resource: resource, scopeable: scope }
+        query = { author: self, resource:, scopeable: scope }
 
         query[value] = 1 unless value.nil?
 
@@ -56,27 +56,27 @@ module Voting
 
     module ClassMethods
       def voting(as: nil, scoping: nil)
-        after_create -> { voting_warm_up scoping: scoping }, unless: -> { as == :author }
+        after_create -> { voting_warm_up scoping: }, unless: -> { as == :author }
 
         has_many :voting_records,
-                 as: :resource,
-                 class_name: '::Voting::Voting',
-                 dependent: :destroy
+          as: :resource,
+          class_name: '::Voting::Voting',
+          dependent: :destroy
 
         has_many :votes_records,
-                 as: :resource,
-                 class_name: '::Voting::Vote',
-                 dependent: :destroy
+          as: :resource,
+          class_name: '::Voting::Vote',
+          dependent: :destroy
 
         has_many :voted_records,
-                 as: :author,
-                 class_name: '::Voting::Vote',
-                 dependent: :destroy
+          as: :author,
+          class_name: '::Voting::Vote',
+          dependent: :destroy
 
         scope :order_by_voting, lambda { |column = :estimate, direction = :desc, scope: nil|
           scope_values = {
             scopeable_id: scope&.id,
-            scopeable_type: scope&.class&.base_class&.name
+            scopeable_type: scope&.class&.base_class&.name,
           }
 
           includes(:voting_records)

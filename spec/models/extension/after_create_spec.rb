@@ -4,7 +4,7 @@ require 'rails_helper'
 
 RSpec.describe Voting::Extension, 'after_create' do
   context 'when record is author' do
-    let!(:record) { build :author }
+    let!(:record) { build(:author) }
 
     it 'does warm up the cache' do
       expect(record).not_to receive(:voting_warm_up)
@@ -15,7 +15,7 @@ RSpec.describe Voting::Extension, 'after_create' do
 
   context 'when record is not author' do
     context 'when record has scoping' do
-      let!(:record) { build :article }
+      let!(:record) { build(:article) }
 
       it 'warms up the cache' do
         expect(record).to receive(:voting_warm_up).with(scoping: :categories)
@@ -25,7 +25,7 @@ RSpec.describe Voting::Extension, 'after_create' do
     end
 
     context 'when record has no scoping' do
-      let!(:record) { build :comment }
+      let!(:record) { build(:comment) }
 
       it 'warms up the cache' do
         expect(record).to receive(:voting_warm_up).with(scoping: nil)
@@ -35,7 +35,7 @@ RSpec.describe Voting::Extension, 'after_create' do
     end
 
     context 'when update is made' do
-      let!(:record) { create :comment }
+      let!(:record) { create(:comment) }
 
       it 'does not warm up the cache' do
         expect(record).not_to receive(:voting_warm_up)

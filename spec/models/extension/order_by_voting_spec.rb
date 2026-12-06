@@ -11,7 +11,7 @@ RSpec.describe Voting::Extension, ':order_by_voting' do
       expect(Comment.order_by_voting).to eq [
         comment_1,
         comment_2,
-        comment_3
+        comment_3,
       ]
     end
   end
@@ -22,14 +22,14 @@ RSpec.describe Voting::Extension, ':order_by_voting' do
         expect(Comment.order_by_voting(:estimate, :asc)).to eq [
           comment_3,
           comment_2,
-          comment_1
+          comment_1,
         ]
       end
 
       context 'with scope' do
         it 'works' do
           expect(Comment.order_by_voting(:estimate, :asc, scope: category)).to eq [
-            comment_1
+            comment_1,
           ]
         end
       end
@@ -40,14 +40,14 @@ RSpec.describe Voting::Extension, ':order_by_voting' do
         expect(Comment.order_by_voting(:estimate, :desc)).to eq [
           comment_1,
           comment_2,
-          comment_3
+          comment_3,
         ]
       end
 
       context 'with scope' do
         it 'works' do
           expect(Comment.order_by_voting(:estimate, :desc, scope: category)).to eq [
-            comment_1
+            comment_1,
           ]
         end
       end
@@ -60,14 +60,14 @@ RSpec.describe Voting::Extension, ':order_by_voting' do
         expect(Comment.order_by_voting(:negative, :asc)).to eq [
           comment_3,
           comment_1,
-          comment_2
+          comment_2,
         ]
       end
 
       context 'with scope' do
         it 'works' do
           expect(Comment.order_by_voting(:negative, :asc, scope: category)).to eq [
-            comment_1
+            comment_1,
           ]
         end
       end
@@ -78,14 +78,14 @@ RSpec.describe Voting::Extension, ':order_by_voting' do
         expect(Comment.order_by_voting(:negative, :desc)).to eq [
           comment_2,
           comment_1,
-          comment_3
+          comment_3,
         ]
       end
 
       context 'with scope' do
         it 'works' do
           expect(Comment.order_by_voting(:negative, :desc, scope: category)).to eq [
-            comment_1
+            comment_1,
           ]
         end
       end

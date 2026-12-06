@@ -7,4 +7,4 @@ require 'voting/models/voting/extension'
 require 'voting/models/voting/vote'
 require 'voting/models/voting/voting'
 
-ActiveRecord::Base.include Voting::Extension
+ActiveSupport.on_load(:active_record) { include Voting::Extension }
