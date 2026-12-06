@@ -15,7 +15,7 @@ jobs:
 
         with:
           bundler-cache: true
-          ruby-version-file: .ruby-version
+          ruby-version-file: .tool-versions
 
       - name: RuboCop
         run: bundle exec rubocop --parallel
