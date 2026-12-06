@@ -107,7 +107,7 @@ The net score of the resource, `positive - negative`, or `0` when there is no vo
 resource = Comment.last
 
 resource.score
-resource.score scope: category
+resource.score(scope: category)
 ```
 
 `Voting::Voting#score` answers the same value.
@@ -120,7 +120,7 @@ You can retrieve the vote an author gave to a specific resource:
 author = Author.last
 resource = Comment.last
 
-author.vote_for resource
+author.vote_for(resource)
 ```
 
 It will return a `Voting::Vote` object that keeps:
@@ -143,14 +143,14 @@ Maybe you want just to know if some author already voted some resource and recei
 author = Author.last
 resource = Comment.last
 
-author.voted? resource
+author.voted?(resource)
 ```
 
 If you want to know if the vote was `positive` or `negative`, just pass a symbol about it:
 
 ```ruby
-author.voted? resource, :negative
-author.voted? resource, :positive
+author.voted?(resource, :negative)
+author.voted?(resource, :positive)
 ```
 
 ### voted_by?
@@ -161,9 +161,9 @@ The same question asked to the resource:
 resource = Comment.last
 author = Author.last
 
-resource.voted_by? author
-resource.voted_by? author, :negative
-resource.voted_by? author, :positive, scope: category
+resource.voted_by?(author)
+resource.voted_by?(author, :negative)
+resource.voted_by?(author, :positive, scope: category)
 ```
 
 Without a value, any vote of the author counts, canceled ones included, as in `voted?`.
@@ -210,7 +210,7 @@ It will return a collection of resource ordered by `estimate desc` as default.
 The order column and direction can be changed:
 
 ```ruby
-Comment.order_by_voting :negative, :asc
+Comment.order_by_voting(:negative, :asc)
 ```
 
 It will return a collection of resource ordered by `Voting::Voting` table data.
@@ -223,7 +223,7 @@ Maybe you want to recover all records, so you can add the suffix `_records` on r
 author = Author.last
 resource = Comment.last
 
-author.vote resource, 1
+author.vote(resource, 1)
 
 author.voting_records
 
@@ -249,8 +249,8 @@ You can to use alias to directly call `vote` with positive or negative data.
 author = Author.last
 resource = Comment.last
 
-author.up resource # +1
-author.down resource # -1
+author.up(resource) # +1
+author.down(resource) # -1
 ```
 
 #### Options
@@ -279,11 +279,11 @@ author.voted(resource, scope: category)
 author.voted?(resource, :negative, scope: category)
 author.voted?(resource, :positive, scope: category)
 
-resource.votes scope: category
-author.voted scope: category
-resource.voting scope: category
-resource.score scope: category
-resource.voted_by? author, :positive, scope: category
+resource.votes(scope: category)
+author.voted(scope: category)
+resource.voting(scope: category)
+resource.score(scope: category)
+resource.voted_by?(author, :positive, scope: category)
 ```
 
 ### Scoping
