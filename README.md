@@ -54,7 +54,7 @@ author_1 = Author.first
 author_2 = Author.last
 resource = Comment.last
 
-author_1.vote(resource, 1)  # +1 vote
+author_1.vote(resource, 1) # +1 vote
 author_2.vote(resource, -1) # -1 vote
 ```
 
@@ -63,10 +63,10 @@ author_2.vote(resource, -1) # -1 vote
 This method returns the status of a `Voting::Vote` object as `positive`, `negative` or `none`.
 
 ```ruby
-author   = Author.first
+author = Author.first
 resource = Comment.last
 
-author.vote(resource, 1).status  # 'positive'
+author.vote(resource, 1).status # 'positive'
 author.vote(resource, -1).status # 'negative'
 author.vote(resource, -1).status # 'none'
 ```
@@ -117,7 +117,7 @@ resource.score scope: category
 You can retrieve the vote an author gave to a specific resource:
 
 ```ruby
-author   = Author.last
+author = Author.last
 resource = Comment.last
 
 author.vote_for resource
@@ -140,7 +140,7 @@ It will return a `Voting::Vote` object that keeps:
 Maybe you want just to know if some author already voted some resource and receive `true` or `false`:
 
 ```ruby
-author   = Author.last
+author = Author.last
 resource = Comment.last
 
 author.voted? resource
@@ -159,7 +159,7 @@ The same question asked to the resource:
 
 ```ruby
 resource = Comment.last
-author   = Author.last
+author = Author.last
 
 resource.voted_by? author
 resource.voted_by? author, :negative
@@ -220,7 +220,7 @@ It will return a collection of resource ordered by `Voting::Voting` table data.
 Maybe you want to recover all records, so you can add the suffix `_records` on relations:
 
 ```ruby
-author   = Author.last
+author = Author.last
 resource = Comment.last
 
 author.vote resource, 1
@@ -246,10 +246,10 @@ voting as: :author
 You can to use alias to directly call `vote` with positive or negative data.
 
 ```ruby
-author   = Author.last
+author = Author.last
 resource = Comment.last
 
-author.up   resource # +1
+author.up resource # +1
 author.down resource # -1
 ```
 
@@ -279,10 +279,10 @@ author.voted(resource, scope: category)
 author.voted?(resource, :negative, scope: category)
 author.voted?(resource, :positive, scope: category)
 
-resource.votes     scope: category
-author  .voted     scope: category
-resource.voting    scope: category
-resource.score     scope: category
+resource.votes scope: category
+author.voted scope: category
+resource.voting scope: category
+resource.score scope: category
 resource.voted_by? author, :positive, scope: category
 ```
 
