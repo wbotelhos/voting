@@ -10,7 +10,11 @@ Gem::Specification.new do |spec|
   spec.files = Dir['lib/**/*']
   spec.homepage = 'https://github.com/wbotelhos/voting'
   spec.license = 'MIT'
-  spec.metadata = { 'rubygems_mfa_required' => 'true' }
+  spec.metadata = {
+    'changelog_uri' => 'https://github.com/wbotelhos/voting/blob/main/CHANGELOG.md',
+    'rubygems_mfa_required' => 'true',
+    'source_code_uri' => 'https://github.com/wbotelhos/voting',
+  }
   spec.name = 'voting'
   spec.required_ruby_version = '>= 3.3'
   spec.summary = 'A Binomial proportion confidence interval voting system with scope and cache enabled.'
