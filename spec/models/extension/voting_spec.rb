@@ -4,7 +4,7 @@ require 'rails_helper'
 require 'support/shared_context/with_database_records'
 
 RSpec.describe Voting::Extension, '.voting' do
-  include_context 'with_database_records'
+  include_context 'with database records'
 
   context 'with no scope' do
     it 'returns voting record' do
@@ -15,6 +15,24 @@ RSpec.describe Voting::Extension, '.voting' do
   context 'with scope' do
     it 'returns scoped voting record' do
       expect(comment_1.voting(scope: category)).to eq Voting::Voting.find_by(resource: comment_1, scopeable: category)
+    end
+  end
+
+  context 'when the voting records are loaded' do
+    let(:resource) { Comment.includes(:voting_records).find(comment_1.id) }
+
+    context 'with no scope' do
+      it { expect(resource.voting).to eq(Voting::Voting.find_by(resource: comment_1, scopeable: nil)) }
+    end
+
+    context 'with scope' do
+      it { expect(resource.voting(scope: category)).to eq(Voting::Voting.find_by(resource: comment_1, scopeable: category)) }
+    end
+
+    context 'when there is no voting for the scope' do
+      let(:other) { create(:category) }
+
+      it { expect(resource.voting(scope: other)).to eq(nil) }
     end
   end
 

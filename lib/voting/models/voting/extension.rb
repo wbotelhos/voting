@@ -37,8 +37,48 @@ module Voting
         voted_records.where scopeable: scope
       end
 
+      # Returns the voting of the resource for the scope, read from memory when `voting_records` is loaded.
+      #
+      # @param scope [ActiveRecord::Base, nil] the object used as scope
+      # @return [Voting::Voting, nil] the voting, or nil when there is none for the scope
+      #
+      # @example
+      #   Comment.includes(:voting_records).map(&:voting)
       def voting(scope: nil)
-        voting_records.find_by scopeable: scope
+        if voting_records.loaded?
+          voting_records.detect { |record| record.in_scope?(scope) }
+        else
+          voting_records.find_by(scopeable: scope)
+        end
+      end
+
+      # Returns the positive votes minus the negative ones, or 0 when there is no voting.
+      #
+      # @param scope [ActiveRecord::Base, nil] the object used as scope
+      # @return [Integer] the net score
+      def score(scope: nil)
+        voting(scope:)&.score || 0
+      end
+
+      # Tells if the author voted the resource, read from memory when `votes_records` is loaded.
+      #
+      # @param author [ActiveRecord::Base, nil] the voter
+      # @param value [Symbol, String, nil] `:positive` or `:negative`, or nil for any vote
+      # @param scope [ActiveRecord::Base, nil] the object used as scope
+      # @return [Boolean]
+      #
+      # @example
+      #   Comment.includes(:votes_records).map { |comment| comment.voted_by?(user, :positive) }
+      def voted_by?(author, value = nil, scope: nil)
+        return false if author.nil?
+
+        if votes_records.loaded?
+          votes_records.any? do |record|
+            record.authored_by?(author) && record.in_scope?(scope) && record.with_value?(value)
+          end
+        else
+          author.voted?(self, value, scope:)
+        end
       end
 
       def voting_warm_up(scoping: nil)
@@ -74,10 +114,9 @@ module Voting
           dependent: :destroy
 
         scope :order_by_voting, lambda { |column = :estimate, direction = :desc, scope: nil|
-          scope_values = {
-            scopeable_id: scope&.id,
-            scopeable_type: scope&.class&.base_class&.name,
-          }
+          scopeable_id, scopeable_type = ::Voting.scope_values(scope)
+
+          scope_values = { scopeable_id:, scopeable_type: }
 
           includes(:voting_records)
             .where(Voting.table_name => scope_values)
