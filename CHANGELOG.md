@@ -14,7 +14,6 @@
 
 - `voting(scope:)` no longer triggers an N+1 when the `voting_records` association is already loaded;
 - `Voting::Vote` and `Voting::Voting` answer `in_scope?`, and `Voting::Vote` answers `authored_by?` and `with_value?`;
-- The model extension is installed with `ActiveSupport.on_load(:active_record)`;
 - Tests, linter and CI run on GitHub Actions with Ruby 3.3, 3.4 and 4.0.
 
 ### Fixes
