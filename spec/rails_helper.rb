@@ -2,6 +2,8 @@
 
 ENV['RAILS_ENV'] ||= 'test'
 
+require_relative 'support/coverage'
+
 require 'active_record/railtie'
 require 'pry-byebug'
 require 'voting'

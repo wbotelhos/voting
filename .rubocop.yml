@@ -1,47 +1,37 @@
-require: rubocop-rspec
-
-inherit_from: .rubocop_todo.yml
+inherit_from:
+  - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-factory_bot.yml
+  - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-performance.yml
+  - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-rails.yml
+  - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-rake.yml
+  - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-rspec_rails.yml
+  - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop-rspec.yml
+  - https://raw.githubusercontent.com/wbotelhos/dotfiles/main/.rubocop.yml
+  - .rubocop_todo.yml
 
 AllCops:
-  TargetRubyVersion: 2.4
-
   Exclude:
-    - bin/*
-    - db/schema.rb
-    - Gemfile.lock
+    - .bundle/**/*
+    - vendor/**/*
 
-Rails:
-  Enabled: true
+Layout/ExtraSpacing:
+  AllowForAlignment: false
 
-Layout/AlignParameters:
-  EnforcedStyle: with_fixed_indentation
+Layout/HashAlignment:
+  EnforcedHashRocketStyle: key
+  EnforcedColonStyle: key
 
-Layout/EmptyLinesAroundArguments:
+Metrics/ParameterLists:
+  Max: 6
+
+Rails/ApplicationRecord:
   Enabled: false
 
-RSpec/ExampleLength:
-  Max: 10
-
-RSpec/MultipleExpectations:
+Rails/RakeEnvironment:
   Enabled: false
 
-RSpec/NestedGroups:
-  Max: 5
-
-Metrics/LineLength:
-  Max: 120
-
-Naming/VariableNumber:
-  EnforcedStyle: snake_case
-
-Style/Documentation:
+Rails/RedundantPresenceValidationOnBelongsTo:
   Enabled: false
 
-Style/PercentLiteralDelimiters:
-  PreferredDelimiters:
-    '%': '()'
-    '%i': '[]'
-    '%I': '[]'
-    '%r': '()'
-    '%w': '[]'
-    '%W': '[]'
+Naming/MethodParameterName:
+  AllowedNames:
+    - as
