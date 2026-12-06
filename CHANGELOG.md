@@ -1,4 +1,4 @@
-## v1.0.0
+## v0.6.0
 
 ### Break Changes
 

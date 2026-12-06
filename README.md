@@ -13,10 +13,6 @@ Voting uses **Binomial proportion confidence interval** to calculate the voting.
 
 If you are looking for **5 stars** voting system, check [Rating](https://github.com/wbotelhos/rating) :star2:
 
-## Requirements
-
-Ruby 3.3 or newer and ActiveRecord.
-
 ## Install
 
 Add the following code on your `Gemfile` and run `bundle install`:
