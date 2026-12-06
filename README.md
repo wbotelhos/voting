@@ -1,9 +1,9 @@
 # Voting
 
-[![Build Status](https://travis-ci.org/wbotelhos/voting.svg)](https://travis-ci.org/wbotelhos/voting)
+[![Tests](https://github.com/wbotelhos/voting/workflows/Tests/badge.svg)](https://github.com/wbotelhos/voting/actions)
 [![Gem Version](https://badge.fury.io/rb/voting.svg)](https://badge.fury.io/rb/voting)
 [![Maintainability](https://api.codeclimate.com/v1/badges/dcdf51e3093148c5ac6a/maintainability)](https://codeclimate.com/github/wbotelhos/voting/maintainability)
-[![Patreon](https://img.shields.io/badge/donate-%3C3-brightgreen.svg)](https://www.patreon.com/wbotelhos)
+[![Sponsor](https://img.shields.io/badge/sponsor-%3C3-green)](https://github.com/sponsors/wbotelhos)
 
 A Binomial proportion confidence interval voting system with scope and cache enabled.
 
@@ -12,6 +12,10 @@ A Binomial proportion confidence interval voting system with scope and cache ena
 Voting uses **Binomial proportion confidence interval** to calculate the voting. Inspired on [Evan Miller Article](https://www.evanmiller.org/how-not-to-sort-by-average-rating.html) and used by [Reddit](https://redditblog.com/2009/10/15/reddits-new-comment-sorting-system), [Yelp](https://www.yelpblog.com/2011/02/the-most-romantic-city-on-yelp-is), [Digg](web.archive.org/web/20110415020820/http://about.digg.com/blog/algorithm-experiments-better-comments) and probably other, Voting gives you cache and option to work with scopes over a **binary** voting system.
 
 If you are looking for **5 stars** voting system, check [Rating](https://github.com/wbotelhos/rating) :star2:
+
+## Requirements
+
+Ruby 3.3 or newer and ActiveRecord.
 
 ## Install
 
@@ -95,6 +99,25 @@ It will return a `Voting::Voting` object that keeps:
 
 `scopeable`: the object used as scope;
 
+It reads from memory when `voting_records` is already loaded, so a list does not query once per row:
+
+```ruby
+Comment.includes(:voting_records).map(&:voting)
+```
+
+### score
+
+The net score of the resource, `positive - negative`, or `0` when there is no voting:
+
+```ruby
+resource = Comment.last
+
+resource.score
+resource.score scope: category
+```
+
+`Voting::Voting#score` answers the same value.
+
 ### vote_for
 
 You can retrieve the vote an author gave to a specific resource:
@@ -134,6 +157,25 @@ If you want to know if the vote was `positive` or `negative`, just pass a symbol
 ```ruby
 author.voted? resource, :negative
 author.voted? resource, :positive
+```
+
+### voted_by?
+
+The same question asked to the resource:
+
+```ruby
+resource = Comment.last
+author   = Author.last
+
+resource.voted_by? author
+resource.voted_by? author, :negative
+resource.voted_by? author, :positive, scope: category
+```
+
+It reads from memory when `votes_records` is already loaded, so a list does not query once per row:
+
+```ruby
+Comment.includes(:votes_records).map { |comment| comment.voted_by?(author, :positive) }
 ```
 
 ### votes
@@ -243,7 +285,7 @@ author.voted?   resource, :positive, scope: category
 
 resource.votes  scope: category
 author  .voted  scope: category
-resource.votign scope: category
+resource.voting scope: category
 ```
 
 ### Scoping

@@ -1,3 +1,26 @@
+## v1.0.0
+
+### Break Changes
+
+- Ruby 3.2 and older are no longer supported. The minimum Ruby version is now 3.3.
+
+### News
+
+- `resource.voted_by?(author, value = nil, scope: nil)`: the same answer of `author.voted?`, read from memory when `votes_records` is loaded;
+- `resource.score(scope: nil)`: `positive - negative`, or `0` when there is no voting;
+- `Voting::Voting#score`: `positive - negative`.
+
+### Updates
+
+- `voting(scope:)` no longer triggers an N+1 when the `voting_records` association is already loaded;
+- `Voting::Vote` and `Voting::Voting` answer `in_scope?`, and `Voting::Vote` answers `authored_by?` and `with_value?`;
+- The model extension is installed with `ActiveSupport.on_load(:active_record)`;
+- Tests, linter and CI run on GitHub Actions with Ruby 3.3, 3.4 and 4.0.
+
+### Fixes
+
+- The install migration used `mull: false` instead of `null: false` on `voting_votings.estimate`.
+
 ## v0.5.0
 
 ### Update
