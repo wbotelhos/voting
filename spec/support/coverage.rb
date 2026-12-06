@@ -6,7 +6,7 @@ if ENV.fetch('COVERAGE', 'false') == 'true'
   SimpleCov.minimum_coverage(ENV.fetch('MINIMUM_COVERAGE', 80).to_i)
 
   SimpleCov.start('rails') do
-    add_filter [
+    skip [
       '/lib/generators',
       '/lib/voting/version.rb',
       '/vendor',
