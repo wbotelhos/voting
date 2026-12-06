@@ -60,15 +60,15 @@ author_2.vote(resource, -1) # -1 vote
 
 ### status
 
-This mehod will return the status of a `Voting::Vote` object as `positive`, `negative` or `none`.
+This method returns the status of a `Voting::Vote` object as `positive`, `negative` or `none`.
 
 ```ruby
 author   = Author.first
 resource = Comment.last
 
-author.vote(resource, 1).status # 'positive'
-author.vote(resource, -1)       # 'negative'
-author.vote(resource, -1)       # 'none'
+author.vote(resource, 1).status  # 'positive'
+author.vote(resource, -1).status # 'negative'
+author.vote(resource, -1).status # 'none'
 ```
 
 ### voting
@@ -83,15 +83,13 @@ resource.voting
 
 It will return a `Voting::Voting` object that keeps:
 
-`author`: the author of this vote;
-
 `estimate`: the Binomial proportion confidence interval value;
 
 `negative`: the sum of negative votes for this resource;
 
 `positive`: the sum of positive votes for this resource;
 
-`resource`: the self object that received this vote;
+`resource`: the self object that received the votes;
 
 `scopeable`: the object used as scope;
 
@@ -131,9 +129,9 @@ It will return a `Voting::Vote` object that keeps:
 
 `resource`: the resource that received the vote;
 
-`negative`: the -1 value when vote was negative;
+`negative`: 1 when the vote is negative;
 
-`positive`: the 1 value when vote was positive;
+`positive`: 1 when the vote is positive;
 
 `scopeable`: the object used as scope;
 
@@ -167,6 +165,8 @@ resource.voted_by? author
 resource.voted_by? author, :negative
 resource.voted_by? author, :positive, scope: category
 ```
+
+Without a value, any vote of the author counts, canceled ones included, as in `voted?`.
 
 It reads from memory when `votes_records` is already loaded, so a list does not query once per row:
 
@@ -271,17 +271,19 @@ All methods accepts a `scope` param to be persisted with the vote or to be searc
 ```ruby
 category = Category.last
 
-author.down     resource,            scope: category
-author.up       resource,            scope: category
-author.vote     resource, 1,         scope: category
-author.vote_for resource,            scope: category
-author.voted    resource,            scope: category
-author.voted?   resource, :negative, scope: category
-author.voted?   resource, :positive, scope: category
+author.down(resource, scope: category)
+author.up(resource, scope: category)
+author.vote(resource, 1, scope: category)
+author.vote_for(resource, scope: category)
+author.voted(resource, scope: category)
+author.voted?(resource, :negative, scope: category)
+author.voted?(resource, :positive, scope: category)
 
-resource.votes  scope: category
-author  .voted  scope: category
-resource.voting scope: category
+resource.votes     scope: category
+author  .voted     scope: category
+resource.voting    scope: category
+resource.score     scope: category
+resource.voted_by? author, :positive, scope: category
 ```
 
 ### Scoping
