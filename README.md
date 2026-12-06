@@ -1,8 +1,10 @@
 # Voting
 
-[![Tests](https://github.com/wbotelhos/voting/workflows/Tests/badge.svg)](https://github.com/wbotelhos/voting/actions)
-[![Gem Version](https://badge.fury.io/rb/voting.svg)](https://badge.fury.io/rb/voting)
+[![Tests](https://github.com/wbotelhos/voting/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/wbotelhos/voting/actions/workflows/tests.yml)
+[![RuboCop](https://github.com/wbotelhos/voting/actions/workflows/rubocop.yml/badge.svg?branch=main)](https://github.com/wbotelhos/voting/actions/workflows/rubocop.yml)
+[![Gem Version](https://img.shields.io/gem/v/voting)](https://rubygems.org/gems/voting)
 [![Maintainability](https://api.codeclimate.com/v1/badges/dcdf51e3093148c5ac6a/maintainability)](https://codeclimate.com/github/wbotelhos/voting/maintainability)
+[![Coverage](https://codecov.io/gh/wbotelhos/voting/branch/main/graph/badge.svg)](https://codecov.io/gh/wbotelhos/voting)
 [![Sponsor](https://img.shields.io/badge/sponsor-%3C3-green)](https://github.com/sponsors/wbotelhos)
 
 A Binomial proportion confidence interval voting system with scope and cache enabled.
