@@ -2,15 +2,17 @@
 
 require 'rails_helper'
 
-RSpec.describe Voting::Extension, ':vote_for' do
+RSpec.describe Voting::Extension, '#vote_for' do
   let!(:author) { create(:author) }
   let!(:comment) { create(:comment) }
 
   context 'with no scopeable' do
     it 'delegates to vote object' do
-      expect(Voting::Vote).to receive(:vote_for).with author:, resource: comment, scopeable: nil
+      allow(Voting::Vote).to receive(:vote_for)
 
       author.vote_for comment
+
+      expect(Voting::Vote).to have_received(:vote_for).with(author:, resource: comment, scopeable: nil)
     end
   end
 
@@ -18,9 +20,11 @@ RSpec.describe Voting::Extension, ':vote_for' do
     let!(:category) { build(:category) }
 
     it 'delegates to vote object' do
-      expect(Voting::Vote).to receive(:vote_for).with author:, resource: comment, scopeable: category
+      allow(Voting::Vote).to receive(:vote_for)
 
       author.vote_for comment, scope: category
+
+      expect(Voting::Vote).to have_received(:vote_for).with(author:, resource: comment, scopeable: category)
     end
   end
 end

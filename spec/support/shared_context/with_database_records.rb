@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.shared_context 'with_database_records' do
+RSpec.shared_context 'with database records' do
   let!(:category) { create(:category) }
 
   let!(:author_1) { create(:author) }

@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe Voting::Vote, ':vote_for' do
+RSpec.describe Voting::Vote, '.vote_for' do
   let!(:author) { create(:author) }
   let!(:comment) { create(:comment) }
 
@@ -11,7 +11,7 @@ RSpec.describe Voting::Vote, ':vote_for' do
       specify { expect(described_class.vote_for(author:, resource: comment)).to be nil }
     end
 
-    context 'when vote does not exist' do
+    context 'when vote exists' do
       before { create(:voting_vote, author:, resource: comment, positive: 1) }
 
       it 'returns the record' do
@@ -27,7 +27,7 @@ RSpec.describe Voting::Vote, ':vote_for' do
       specify { expect(described_class.vote_for(author:, resource: comment, scopeable: category)).to be nil }
     end
 
-    context 'when vote does not exist' do
+    context 'when vote exists' do
       before { create(:voting_vote, author:, resource: comment, scopeable: category, positive: 1) }
 
       it 'returns the record' do

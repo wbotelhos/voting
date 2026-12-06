@@ -3,8 +3,8 @@
 require 'rails_helper'
 require 'support/shared_context/with_database_records'
 
-RSpec.describe Voting::Voting, ':update_voting' do
-  include_context 'with_database_records'
+RSpec.describe Voting::Voting, '.update_voting' do
+  include_context 'with database records'
 
   context 'with no scopeable' do
     it 'updates the voting data of the given resource' do

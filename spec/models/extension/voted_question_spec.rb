@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe Voting::Extension, ':voted?' do
+RSpec.describe Voting::Extension, '#voted?' do
   let!(:author) { create(:author) }
   let!(:comment) { create(:comment) }
 

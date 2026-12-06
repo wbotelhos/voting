@@ -35,3 +35,11 @@ Rails/RedundantPresenceValidationOnBelongsTo:
 Naming/MethodParameterName:
   AllowedNames:
     - as
+
+RSpec/LetSetup:
+  Exclude:
+    - spec/support/shared_context/**/*
+
+RSpec/BeEq:
+  Enabled: false
+

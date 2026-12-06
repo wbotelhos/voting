@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe Voting::Extension, ':as' do
+RSpec.describe Voting::Extension, '.voting' do
   context 'when is nil' do
     let!(:comment) { create(:comment) }
 

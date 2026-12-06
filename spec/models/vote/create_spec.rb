@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe Voting::Vote, ':create' do
+RSpec.describe Voting::Vote, '.create' do
   let!(:author) { create(:author) }
 
   context 'with no scopeable' do

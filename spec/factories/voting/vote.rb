@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :voting_vote, class: 'Voting::Vote' do
-    author { create(:author) }
-    resource { create(:comment) }
+    author
+    resource { association :comment }
   end
 end

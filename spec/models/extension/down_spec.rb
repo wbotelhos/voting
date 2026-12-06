@@ -8,9 +8,11 @@ RSpec.describe Voting::Extension, '.down' do
 
   context 'with no scopeable' do
     it 'delegates to create method' do
-      expect(Voting::Vote).to receive(:create).with author:, resource: comment, scopeable: nil, value: -1
+      allow(Voting::Vote).to receive(:create)
 
       author.down comment
+
+      expect(Voting::Vote).to have_received(:create).with(author:, resource: comment, scopeable: nil, value: -1)
     end
   end
 
@@ -18,9 +20,11 @@ RSpec.describe Voting::Extension, '.down' do
     let!(:category) { build(:category) }
 
     it 'delegates to create method' do
-      expect(Voting::Vote).to receive(:create).with author:, resource: comment, scopeable: category, value: -1
+      allow(Voting::Vote).to receive(:create)
 
       author.down comment, scope: category
+
+      expect(Voting::Vote).to have_received(:create).with(author:, resource: comment, scopeable: category, value: -1)
     end
   end
 end

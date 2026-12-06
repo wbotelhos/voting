@@ -3,8 +3,8 @@
 require 'rails_helper'
 require 'support/shared_context/with_database_records'
 
-RSpec.describe Voting::Extension, ':votes' do
-  include_context 'with_database_records'
+RSpec.describe Voting::Extension, '#votes' do
+  include_context 'with database records'
 
   context 'with no scope' do
     it 'returns votes that this resource received' do
