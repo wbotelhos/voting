@@ -18,7 +18,7 @@ class CreateVotingTables < ActiveRecord::Migration[5.0]
       unique: true
 
     create_table :voting_votings do |t|
-      t.decimal :estimate, default: 0, mull: false, precision: 25, scale: 20
+      t.decimal :estimate, default: 0, null: false, precision: 25, scale: 20
       t.integer :negative, default: 0, null: false
       t.integer :positive, default: 0, null: false
 
